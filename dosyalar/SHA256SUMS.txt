@@ -1,0 +1,8 @@
+870109cf9f2b334a9ef93c40d2c3c2f4e15294898e8dd314eb8c334d1d846619  SmartPartner-Android-0.87.0.apk
+6afc7b0e61d6c4f7b69ff211de776328e035631f49b50a97ec1713b7f8684198  SmartPartnerGecit-0.9.0-windows.zip
+1a145c59dabaf7ecc9f6cc06372697b0b40f4ec22297f205a736cc4f727281d5  SmartPartnerGecit-Kurulum-0.9.0.exe
+3f4600436e773ed21d5f14633da230ba35acd1fda45f84a91f60f9333e162f87  smartpartner-gecit-0.9.0.exe
+c3a3ca6a837dd5d5ec9f75cc915371f3da7ead7d757192ca44c1499abc44d971  smartpartner-gecit-0.9.0.exe.sha256
+937a60f4db3c6d2ab6bfea43df9da3b12fadecc40e090d171d7899777b6661ef  SmartPartner-Kurulum-1.8.5.exe
+4814e6319adbaf0ac6cad44d55a5248f80310b59b65294dd1b8f7a7d0a174d37  SmartPartner-Guncelleme-1.8.5.zip
+3ac68443c6e13efae5d622716addb8102e8f1573966fd96319a46e6f2838edad  SmartPartner-Guncelleme-1.8.5.zip.sha256

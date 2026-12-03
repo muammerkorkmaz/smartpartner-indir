@@ -1,0 +1,40 @@
+name: yayinla
+on:
+  push:
+    branches: [yukleme]
+permissions:
+  contents: write
+jobs:
+  yayinla:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: yukleme
+      - name: Parcalari birlestir ve dogrula
+        run: |
+          set -euo pipefail
+          mkdir cikti
+          cd dosyalar
+          for ad in $(ls *.parca* | sed 's/\.parca[0-9]*$//' | sort -u); do cat "$ad".parca* > "../cikti/$ad"; done
+          cp SHA256SUMS.txt ../cikti/
+          cd ../cikti && sha256sum -c SHA256SUMS.txt
+          # Sabit adlı kopyalar: releases/latest/download/... bağlantıları hep son sürümü verir
+          for f in SmartPartner-Kurulum-*.exe; do cp "$f" SmartPartner-Kurulum.exe; done
+          for f in SmartPartner-Guncelleme-*.zip; do cp "$f" SmartPartner-Guncelleme.zip; done
+          for f in SmartPartner-Android-*.apk; do cp "$f" SmartPartner-Android.apk; done
+          for f in SmartPartnerGecit-Kurulum-*.exe; do cp "$f" SmartPartnerGecit-Kurulum.exe; done
+          for f in SmartPartnerGecit-*-windows.zip; do cp "$f" SmartPartnerGecit-windows.zip; done
+          ls -la
+      - name: Yayinla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          source dosyalar/yayin.env
+          gh release create "$ETIKET" cikti/* -R "$GITHUB_REPOSITORY" --target main --title "$BASLIK" --latest \
+            --notes "Sabit adlı dosyalar (SmartPartner-Kurulum.exe vb.) her zaman en son sürümü verir. SHA-256 özetleri SHA256SUMS.txt dosyasında."
+      - name: Yukleme dalini sil
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/yukleme"
